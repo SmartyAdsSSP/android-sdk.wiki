@@ -50,8 +50,7 @@
 <div id="Requirements">
     <h2>Requirements</h2>
         <ul>
-        <li> <p>Android 4.0+ (Jelly Bean, API 16) and higher. MRAID ads require API 19 and higher. Older Android versions will work, but are not officially supported. Recommended API version - 26.</p></li>
-
+        <li><p>Android 4.0+ (Jelly Bean, API 16) and higher. MRAID ads require API 19 and higher. Older Android versions will work, but are not officially supported. Recommended API version - 26.</p></li>
         <li><p>Google Play Services - for users ad tracking preferences. For more information, please see Google's Playstore support regarding Google Advertising ID (ADID)</p></li>
         <li><p><b>Recommended</b> Google Play Services 11.4.0</p></li>
         <li><p>android-support-v4.jar, r26 </p></li>
