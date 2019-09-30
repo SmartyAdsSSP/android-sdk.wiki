@@ -507,7 +507,6 @@ interstitialAdContainer.loadAd(object : InterstitialListener {
         })
         Log.d("YOUR_TAG", "interstitialAdContainer : onSuccess")
     }
-    
     override fun onFailure(p0: Exception?) {
         p0?.printStackTrace()
         Log.d("YOUR_TAG", "interstitialAdContainer : onFailure " + p0)
@@ -643,8 +642,7 @@ rewardedVideoContainer.loadAd(object : InterstitialListener {
 
     &lt;!-- your app description --&gt;
 &lt;/manifest&gt;
-                        </pre>
-                        
+                        </pre>   
                         <div class="row">
     <div class="col s12">
       <ul class="tabs">
@@ -653,19 +651,14 @@ rewardedVideoContainer.loadAd(object : InterstitialListener {
       </ul>
     </div>
     <div id="audio_java" class="col s12"><pre class="prettyprint">AudioContainer audioContainer;
-    
 int companionWidth = 300; // width of companion
 int companionHeight = 250; // height of companion
-
 audioContainer = new AudioContainer(this, companionWidth, companionHeight, getString(R.string.audio_placement_id));
-
 audioContainer.loadAd(new AudioOnLoadListener() {
-
             @Override
             public void onSuccess() {
                 Log.d("YOUR_TAG", "audioContainer : onSuccess");
             }
-
             @Override
             public void onFailure(Exception e) {
                 Log.d("YOUR_TAG", "audioContainer : onFailure - " + e.getMessage());
@@ -674,37 +667,30 @@ audioContainer.loadAd(new AudioOnLoadListener() {
             public void onStarted() {
                 Log.d("YOUR_TAG", "audioContainer : onStarted");
             }
-
             @Override
             public void onCompanionShowed() {
                 Log.d("YOUR_TAG", "audioContainer : onCompanionShowed");
             }
-
             @Override
             public void onPaused() {
                Log.d("YOUR_TAG", "audioContainer : onPaused");
             }
-
             @Override
             public void onResumed() {
                 Log.d("YOUR_TAG", "audioContainer : onResumed");
             }
-
             @Override
             public void onClosed() {
                 Log.d("YOUR_TAG", "audioContainer : onClosed");
             }
-
             @Override
             public void onVolumeChanged(float leftVolume, float rightVolume) {
                 Log.d("YOUR_TAG", "audioContainer : onVolumeChanged - " + leftVolume + " : " + rightVolume);
             }
-
             @Override
             public void onCompanionClosed() {
                 Log.d("YOUR_TAG", "audioContainer : onCompanionClosed");
             }
-
             @Override
             public void onCompletedWithReward(Map&lt;String, String&gt; rewardList) {
                 showResult(getString(R.string.completed_ad));
@@ -714,64 +700,48 @@ audioContainer.loadAd(new AudioOnLoadListener() {
                     Log.d("YOUR_TAG", "Check reward: " + reward + " and amount: " + amount);
                 }
             }
-
             @Override
             public void onClicked() {
                  Log.d("YOUR_TAG", "audioContainer : onClicked");
             }
-
             @Override
             public void onCompleted() {
                 Log.d("YOUR_TAG", "audioContainer : onCompleted");
             }
         });</pre></div>
-
-    <div id="audio_kotlin" class="col s12"><pre class="prettyprint">lateinit var audioContainer : AudioContainer
-    
+    <div id="audio_kotlin" class="col s12"><pre class="prettyprint">lateinit var audioContainer : AudioContainer    
 val companionWidth = 300; // width of companion
-val companionHeight = 250; // height of companion    
-    
+val companionHeight = 250; // height of companion       
 audioContainer = AudioContainer(this, companionWidth, companionHeight, getString(R.string.audio_placement_id))
-
-audioContainer.loadAd(object : AudioOnLoadListener {
-            
+audioContainer.loadAd(object : AudioOnLoadListener {            
             override fun onSuccess() {
                 Log.d("YOUR_TAG", "audioContainer : onSuccess")
-            }
-            
+            }            
             override fun onFailure(p0: Exception?) {
                 p0?.printStackTrace()
                 Log.d("YOUR_TAG", "audioContainer : onFailure " + p0)
-            }    
-            
+            }              
             override fun onStarted() {
                 Log.d("YOUR_TAG", "audioContainer : onStarted")
-            }
-            
+            }            
             override fun onCompanionShowed() {
                 Log.d("YOUR_TAG", "audioContainer : onCompanionShowed")
             }
-
             override fun onPaused() {
                 Log.d("YOUR_TAG", "audioContainer : onPaused")
-            }
-            
+            }           
             override fun onResumed() {
                 Log.d("YOUR_TAG", "audioContainer : onResumed")
-            }
-            
+            }            
             override fun onClosed() {
                 Log.d("YOUR_TAG", "audioContainer : onClosed")
-            }
-            
+            }            
             override fun onVolumeChanged(leftVolume:Float, rightVolume:Float) {
                 Log.d("YOUR_TAG", "audioContainer : onVolumeChanged: " + " - " + leftVolume + ": " + rightVolume)
-            }
-            
+            }            
             override fun onCompanionClosed() {
                 Log.d("YOUR_TAG", "audioContainer : onCompanionClosed")
-            }
-            
+            }            
             override fun onCompletedWithReward(rewardList : Map&lt;tString, String&gt; rewardList) {
                 for (entry in rewardList) {
                     val reward = entry.getKey()
@@ -779,23 +749,17 @@ audioContainer.loadAd(object : AudioOnLoadListener {
                     Log.d("YOUR_TAG", "audioContainer : onCompletedWithReward: " + " - " + reward + ": " + amount)
                 }
             }
-
             override fun onClicked() {
                 Log.d("YOUR_TAG", "audioContainer : onClicked")
-            }
-            
+            }            
             override fun onCompleted() {
                 Log.d("YOUR_TAG", "audioContainer : onCompleted")
             }
         });
-
-
-
 rewardedVideoContainer.loadAd(object : InterstitialListener {
     override fun onClosed() {
         Log.d("YOUR_TAG", "interstitialAdContainer : Closed")
-    }
-    
+    }   
     override fun onSuccess() {
         interstitialAdContainer.showAd(object : OnCacheListener{
     	override fun noAdCache(){
@@ -803,8 +767,7 @@ rewardedVideoContainer.loadAd(object : InterstitialListener {
     	}
         })
         Log.d("YOUR_TAG", "interstitialAdContainer : onSuccess")
-    }
-    
+    }  
     override fun onFailure(p0: Exception?) {
         p0?.printStackTrace()
         Log.d("YOUR_TAG", "interstitialAdContainer : onFailure " + p0)
