@@ -628,7 +628,6 @@ rewardedVideoContainer.loadAd(object : InterstitialListener {
         Log.d("YOUR_TAG", "rewardedVideoContainer : onFailure " + p0)
     }
 })</pre></div></div></div> 
-
                    <div id="Show-Audio-ad">
                         <h2>Show Audio ad</h2>
                         Update your&nbsp;<b>AndroidManifest.xml</b>&nbsp;with new permission&nbsp;<b>WRITE_EXTERNAL_STORAGE</b>
