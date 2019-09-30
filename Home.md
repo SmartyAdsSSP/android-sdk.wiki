@@ -261,15 +261,12 @@ android {
       	<pre class="prettyprint">&lt;?xml version="1.0" encoding="utf-8"?&gt;
 &lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.smartyads.testapplication"&gt;
-
     [b]&lt;uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/&gt;[/b]
     [b]&lt;uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/&gt;[/b]
-
     [b]&lt;uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/&gt;[/b]
     [b]&lt;uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/&gt;[/b]
     &lt;!-- required for video ads --&gt;
     [b]&lt;uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/&gt;[/b]
-
     &lt;application
         [b]android:name="android.support.multidex.MultiDexApplication"[/b] // for MultiDex
         android:allowBackup="true"
@@ -281,7 +278,6 @@ android {
         &lt;activity android:name=".MainActivity"&gt;
             &lt;intent-filter&gt;
                 &lt;action android:name="android.intent.action.MAIN" /&gt;
-
                 &lt;category android:name="android.intent.category.LAUNCHER" /&gt;
             &lt;/intent-filter&gt;
         &lt;/activity&gt;
@@ -358,18 +354,15 @@ val currentGdprFlag  = SdkConfig.getGdprConsentFlag();</pre></div>
 &lt;LinearLayout
    xmlns:android="http://schemas.android.com/apk/res/android"
    xmlns:smartyads="http://schemas.android.com/apk/res-auto"&gt;
-
    &lt;com.smartyads.adcontainer.BannerContainer
         android:id="@+id/banner_container"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-
         smartyads:adContainerId="@string/banner_id"
         smartyads:banner_width="300dp"
         smartyads:banner_height="250dp"
         smartyads:refreshTime="20"
         /&gt;
-
 &lt;/LinearLayout&gt;</pre>
 <p>Where</p>
 <ul>
@@ -393,7 +386,6 @@ bannerContainer.loadAd(new BannerOnLoadListener() {
     public void onSuccess() {
         Log.d("YOUR_TAG","Banner succesfully loaded");
     }
-
     @Override
     public void onFailure(Exception e) {
         Log.e("YOUR_TAG","Cannot load ad: " + e.getMessage());
@@ -423,12 +415,10 @@ bannerContainer.loadAd(new BannerOnLoadListener() {
     </div>
     <div id="banner_java" class="col s12"><pre class="prettyprint">private FrameLayout mAdContainer;
 private BannerContainer bannerContainer;
-
 private int bannerWidth  = 300; // dp
 private int bannerHeight = 250; // dp
 private int refreshTime  =  20; // sec
 private String placementId = getString(R.string.banner_placement_id);
-    
 mAdContainer = (FrameLayout) findViewById(R.id.ad_container);
 bannerContainer = new BannerContainer(this, bannerWidth, bannerHeight, refreshTime, placementId);
 mAdContainer.addView(bannerContainer);
@@ -443,7 +433,6 @@ bannerContainer.loadAd(new BannerOnLoadListener() {
              }
         });
     }
-
     @Override
     public void onFailure(Exception e) {
         Log.e("YOUR_TAG","Cannot load ad: " + e.getMessage());
@@ -451,16 +440,13 @@ bannerContainer.loadAd(new BannerOnLoadListener() {
 });</pre></div>
 <div id="banner_kotlin" class="col s12"><pre class="prettyprint">private lateinit var bannerContainer : BannerContainer
 private lateinit var mAdContainer : FrameLayout
-
 private val bannerWidth = 300
 private val bannerHeight = 250
 private val refreshTime = 20
 private val placementId = getString(R.string.banner_id)
-
 mAdContainer = findViewById(R.id.ad_cntainer)
 bannerContainer = BannerContainer(this, bannerWidth, bannerHeight, refreshTime, placementId)
 mAdContainer.addView(bannerContainer)
-
 banner.loadAd(object : BannerOnLoadListener {
     override fun onSuccess() {
         Log.d("YOUR_TAG", "BannerOnLoadListener : onSuccess")
@@ -486,7 +472,6 @@ banner.loadAd(object : BannerOnLoadListener {
       </ul>
     </div>
     <div id="interstitial_java" class="col s12"> <pre class="prettyprint">private InterstitialAdContainer interstitial;
-
 interstitial = new InterstitialAdContainer(this, getString(R.string.interstitial_placement_id));
 interstitial.loadAd(new InterstitialListener() {
     @Override
@@ -499,26 +484,21 @@ interstitial.loadAd(new InterstitialListener() {
              }
         });
     }
-
     @Override
     public void onFailure(Exception e) {
         Log.e("YOUR_TAG", "Cannot load interstitial, reason: " + e.getMessage());
     }
-
     @Override
     public void onClosed() {
         Log.d("YOUR_TAG", "Interstitial closed");
     }
 });</pre></div>
 <div id="interstitial_kotlin" class="col s12"><pre class="prettyprint">lateinit var interstitialAdContainer: InterstitialAdContainer	
-
 interstitialAdContainer = InterstitialAdContainer(this,  getString(R.string.interstitial_placement_id))
-
 interstitialAdContainer.loadAd(object : InterstitialListener {
     override fun onClosed() {
         Log.d("YOUR_TAG", "interstitialAdContainer : Closed")
-    }
-    
+    }    
     override fun onSuccess() {
         interstitialAdContainer.showAd(object : OnCacheListener{
     	override fun noAdCache(){
@@ -539,12 +519,9 @@ interstitialAdContainer.loadAd(object : InterstitialListener {
 <p>Update your <code>AndroidManifest.xml</code> with new permission <code>WRITE_EXTERNAL_STORAGE</code></p>
 <pre class="prettyprint">&lt;?xml version="1.0" encoding="utf-8"?&gt;
 &lt;manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.smartyads.sampleapp"&gt;
-
     &lt;uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" /&gt; &lt;!-- Required. Allows an application to write to external storage. --&gt;
-
     &lt;uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" /&gt;  &lt;!-- Optional. Grants the SDK permission to access a more accurate location based on GPS --&gt;
     &lt;uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /&gt; &lt;!-- Optional. Grants the SDK permission to access approximate location based on cell tower --&gt;
-
     &lt;!-- your app description --&gt;
 &lt;/manifest&gt;</pre>
           <p>The usage of VideoContainer exactly the same as the usage of <a href="#show-interstitial">InterstitialAdContainer</a>):</p>
@@ -568,26 +545,21 @@ videoContainer.loadAd(new InterstitialListener() {
             }
         });
     }
-
     @Override
     public void onFailure(Exception e) {
         Log.e("YOUR_TAG", "Cannot load video, reason: " + e.getMessage());
     }
-
     @Override
     public void onClosed() {
         Log.d("YOUR_TAG", "Video closed");
     }
 });</pre></div>
 <div id="video_kotlin" class="col s12"><pre class="prettyprint">lateinit var videoContainer: VideoContainer
-
 videoContainer = VideoContainer(this, getString(R.string.video_placement_id))
-
 videoContainer.loadAd(object : InterstitialListener {
     override fun onClosed() {
 	Log.d("YOUR_TAG", "videoContainer : Closed")
     }
-
     override fun onSuccess() {
 	videoContainer.showAd(object : OnCacheListener{
 	    override fun noAdCache(){
@@ -596,31 +568,25 @@ videoContainer.loadAd(object : InterstitialListener {
 	})
 	Log.d("YOUR_TAG", "videoContainer : onSuccess")
     }
-
     override fun onFailure(p0: Exception?) {
 	p0?.printStackTrace()
 	Log.d("YOUR_TAG", "videoContainer : onFailure " + p0)
     }
 })</pre></div></div></div>
-
                    <div id="Show-Rewarded-Video-ad">
                         <h2>Show Rewarded video ad</h2>
                         Update your&nbsp;<b>AndroidManifest.xml</b>&nbsp;with new permission&nbsp;<b>WRITE_EXTERNAL_STORAGE</b>
                         <pre class="prettyprint">&lt;?xml version="1.0" encoding="utf-8"?&gt;
 &lt;manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.smarty.sampleapp"&gt;
-
     &lt;uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" /&gt; &lt;!-- Required. Allows an application to write to external storage. --&gt;
-
     &lt;uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" /&gt;  &lt;!-- Optional. Grants the SDK permission to access a more accurate location based on GPS --&gt;
     &lt;uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /&gt; &lt;!-- Optional. Grants the SDK permission to access approximate location based on cell tower --&gt;
-
     &lt;!-- your app description --&gt;
 &lt;/manifest&gt;
                         </pre>
                         <p>The usage of RewardedVvideoContainer exactly the same as the usage of&nbsp;<a href="#interstitial">InterstitialAdContainer</a>:</p>
 
-                        <p>	You could give REWARD and AMOUNT fields to RewardedVideoContainer. They will be changed to macros, if those were indicated in the links when creating rewarded video placement  on <a href="/login"><strong>Smarty Supply Side Platform</strong></a> </p>
-                        
+                        <p>	You could give REWARD and AMOUNT fields to RewardedVideoContainer. They will be changed to macros, if those were indicated in the links when creating rewarded video placement  on <a href="/login"><strong>Smarty Supply Side Platform</strong></a> </p>                     
 <div class="row">
     <div class="col s12">
       <ul class="tabs">
@@ -629,33 +595,27 @@ videoContainer.loadAd(object : InterstitialListener {
       </ul>
     </div>
     <div id="rewarded_java" class="col s12"><pre class="prettyprint">private RewardedVideoContainer rewardedVideoContainer;
-
 rewardedVideoContainer = new RewardedVideoContainer(this, getString(R.string.rewarded_video_placement_id));
 rewardedVideoContainer.loadAd(new InterstitialListener() {
     @Override
     public void closed() {
         // Rewarded video closed. Nothing to do here in example case
     }
-
     @Override
     public void onSuccess() {
         Toast.makeText(AdActivity.this, R.string.success_load, Toast.LENGTH_SHORT).show();
     }
-
     @Override
     public void onFailure(Exception e) {
         showResult(e.getMessage());
     }
 });</pre></div>
-
-    <div id="rewarded_kotlin" class="col s12"><pre class="prettyprint">lateinit var rewardedVideoContainer : RewardedVideoContainer
-    
+    <div id="rewarded_kotlin" class="col s12"><pre class="prettyprint">lateinit var rewardedVideoContainer : RewardedVideoContainer   
 rewardedVideoContainer = RewardedVideoContainer(this, getString(R.string.rewarded_video_placement_id))
 rewardedVideoContainer.loadAd(object : InterstitialListener {
     override fun onClosed() {
         Log.d("YOUR_TAG", "rewardedVideoContainer : Closed")
     }
-    
     override fun onSuccess() {
         rewardedVideoContainer.showAd(object : OnCacheListener{
     	override fun noAdCache(){
@@ -663,8 +623,7 @@ rewardedVideoContainer.loadAd(object : InterstitialListener {
     	}
         })
         Log.d("YOUR_TAG", "rewardedVideoContainer : onSuccess")
-    }
-    
+    }  
     override fun onFailure(p0: Exception?) {
         p0?.printStackTrace()
         Log.d("YOUR_TAG", "rewardedVideoContainer : onFailure " + p0)
