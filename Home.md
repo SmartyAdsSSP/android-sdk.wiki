@@ -584,7 +584,6 @@ videoContainer.loadAd(object : InterstitialListener {
 &lt;/manifest&gt;
                         </pre>
                         <p>The usage of RewardedVvideoContainer exactly the same as the usage of&nbsp;<a href="#interstitial">InterstitialAdContainer</a>:</p>
-
                         <p>	You could give REWARD and AMOUNT fields to RewardedVideoContainer. They will be changed to macros, if those were indicated in the links when creating rewarded video placement  on <a href="/login"><strong>Smarty Supply Side Platform</strong></a> </p>                     
 <div class="row">
     <div class="col s12">
