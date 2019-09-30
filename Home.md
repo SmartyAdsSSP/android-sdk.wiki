@@ -633,12 +633,9 @@ rewardedVideoContainer.loadAd(object : InterstitialListener {
                         Update your&nbsp;<b>AndroidManifest.xml</b>&nbsp;with new permission&nbsp;<b>WRITE_EXTERNAL_STORAGE</b>
                         <pre class="prettyprint">&lt;?xml version="1.0" encoding="utf-8"?&gt;
 &lt;manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.smarty.sampleapp"&gt;
-
     &lt;uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" /&gt; &lt;!-- Required. Allows an application to write to external storage. --&gt;
-
     &lt;uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" /&gt;  &lt;!-- Optional. Grants the SDK permission to access a more accurate location based on GPS --&gt;
     &lt;uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /&gt; &lt;!-- Optional. Grants the SDK permission to access approximate location based on cell tower --&gt;
-
     &lt;!-- your app description --&gt;
 &lt;/manifest&gt;
                         </pre>   
