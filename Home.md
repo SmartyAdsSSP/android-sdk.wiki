@@ -789,14 +789,12 @@ rewardedVideoContainer.loadAd(object : InterstitialListener {
   .setImageView(myImageView)
   .setCtaView(myActionButton)
   // Another specified fields
-  .build();
-  
+  .build();  
 native.loadAd(new NativeOnLoadListener() {
   @Override public void onSuccess() {
     switchLoadingState(false);
     showResult("success");
   }
-
   @Override public void onFailure(Exception e) {
     switchLoadingState(false);
     showResult("Failure: " + e.getMessage());
@@ -812,20 +810,15 @@ nativeAdContainer = NativeAdContainer.Builder(nativeAdContainer)
   .setCtaView(myActionButton)
   // Another specified fields
   .build();
-
 nativeAdContainer.loadAd(object : NativeOnLoadListener{
     override fun onSuccess() {
         Log.d("YOUR_TAG", "nativeAdContainer : onSuccess")
     }
-
     override fun onFailure(p0: Exception?) {
         Log.d("YOUR_TAG", "nativeAdContainer : onFailure: " + p0)
     }
-
-})</pre></div></div></div>
-         
+})</pre></div></div></div>         
 <p>where <strong>R.string.native_placement_id</strong> - your native placement id(see <a href="#important">#important</a>)</p>
-
 <div id="Adding-targeting-params">
 <h2>Adding targeting params</h2>
 <p>Targeting params are data that are provided for the SDK that will improve ad targeting.
