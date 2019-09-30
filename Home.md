@@ -144,7 +144,6 @@
                 
 <div id="Installation">
     <h2>Installation</h2>
-
     <ul>
         <li>Provide Maven dependency into your Project gradle.build:</li>
     </ul>
