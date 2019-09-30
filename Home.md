@@ -191,7 +191,7 @@ android {
         versionCode 11
         versionName "1.0"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
-        [b]multiDexEnabled true[/b]
+        multiDexEnabled true
     }
     buildTypes {
         release {
@@ -212,7 +212,7 @@ android {
         compile 'com.android.support:design:26.+'
         compile 'com.android.support:cardview-v7:26.+'
         testCompile 'junit:junit:4.12'
-        [b]compile 'com.android.support:multidex:1.0.1'[/b]
+        compile 'com.android.support:multidex:1.0.1'
         compile('com.smartyads:ad-container:0.4.9') {
             transitive = true
         }
@@ -261,14 +261,14 @@ android {
       	<pre class="prettyprint">&lt;?xml version="1.0" encoding="utf-8"?&gt;
 &lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.smartyads.testapplication"&gt;
-    [b]&lt;uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/&gt;[/b]
-    [b]&lt;uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/&gt;[/b]
-    [b]&lt;uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/&gt;[/b]
-    [b]&lt;uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/&gt;[/b]
+    &lt;uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/&gt;
+    &lt;uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/&gt;
+    &lt;uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/&gt;
+    &lt;uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/&gt;
     &lt;!-- required for video ads --&gt;
-    [b]&lt;uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/&gt;[/b]
+    &lt;uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/&gt;
     &lt;application
-        [b]android:name="android.support.multidex.MultiDexApplication"[/b] // for MultiDex
+        android:name="android.support.multidex.MultiDexApplication" // for MultiDex
         android:allowBackup="true"
         android:icon="@mipmap/pw_launcher"
         android:label="@string/app_name"
