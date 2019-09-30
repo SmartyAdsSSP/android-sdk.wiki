@@ -193,12 +193,10 @@ android {
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         [b]multiDexEnabled true[/b]
     }
-
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-
         }
     }
     compileOptions {
@@ -210,14 +208,11 @@ android {
         androidTestCompile('com.android.support.test.espresso:espresso-core:2.2.2', {
             exclude group: 'com.android.support', module: 'support-annotations'
         })
-
         compile 'com.android.support:appcompat-v7:26.+'
         compile 'com.android.support:design:26.+'
         compile 'com.android.support:cardview-v7:26.+'
-
         testCompile 'junit:junit:4.12'
         [b]compile 'com.android.support:multidex:1.0.1'[/b]
-
         compile('com.smartyads:ad-container:0.4.9') {
             transitive = true
         }
