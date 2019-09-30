@@ -27,7 +27,6 @@
 <div id="Supported-Ad-Formats">
     <h2>Supported Ad formats</h2>
     <h3>Banner and rich media ads:</h3>
-
     <table class="bordered centered">
         <thead>
         <tr>
@@ -64,15 +63,11 @@
         </tr>
         </tbody>
     </table>
-
     <h3>Video ads:</h3>
     <p>Orientation: Landscape or Portrait</p>
-
     <h3>Native ads:</h3>
     <p>Recommended to use ListView and RecylerView</p>
-
     <h3>Interstitial ads:</h3>
-
     <table class="centered bordered">
         <thead>
         <tr>
@@ -87,8 +82,8 @@
         </tr>
         </tbody>
     </table>
-
 </div>  
+
 <div id="Getting-Started">
   <h2>Getting Started</h2>
   <p>Just a few steps to start:</p>
